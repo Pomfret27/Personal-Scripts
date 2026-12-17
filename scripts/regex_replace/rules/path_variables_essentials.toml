@@ -1,0 +1,19 @@
+name = "路径变量（基本）"
+description = "将 Windows 绝对路径转换为路径变量格式，只使用 <home> <winDocuments> <winProgramData>"
+flags = ["MULTILINE"]
+
+[[steps]]
+pattern = 'C:\\ProgramData'
+replace = '<winProgramData>'
+
+[[steps]]
+pattern = 'C:\\Users\\[^\\]+\\(?:OneDrive\\)?(?:Documents|文档)'
+replace = '<winDocuments>'
+
+[[steps]]
+pattern = 'C:\\Users\\[^\\]+'
+replace = '<home>'
+
+[[steps]]
+pattern = '\\'
+replace = '/'

@@ -1,0 +1,39 @@
+name = "路径变量（全部）"
+description = "将 Windows 绝对路径转换为路径变量格式，使用所有 Windows 路径变量"
+flags = ["MULTILINE"]
+
+[[steps]]
+pattern = 'C:\\Users\\Public'
+replace = '<winPublic>'
+
+[[steps]]
+pattern = 'C:\\ProgramData'
+replace = '<winProgramData>'
+
+[[steps]]
+pattern = 'C:\\Windows'
+replace = '<winDir>'
+
+[[steps]]
+pattern = 'C:\\Users\\[^\\]+\\AppData\\Roaming'
+replace = '<winAppData>'
+
+[[steps]]
+pattern = 'C:\\Users\\[^\\]+\\AppData\\LocalLow'
+replace = '<winLocalAppDataLow>'
+
+[[steps]]
+pattern = 'C:\\Users\\[^\\]+\\AppData\\Local'
+replace = '<winLocalAppData>'
+
+[[steps]]
+pattern = 'C:\\Users\\[^\\]+\\(?:OneDrive\\)?(?:Documents|文档)'
+replace = '<winDocuments>'
+
+[[steps]]
+pattern = 'C:\\Users\\[^\\]+'
+replace = '<home>'
+
+[[steps]]
+pattern = '\\'
+replace = '/'
